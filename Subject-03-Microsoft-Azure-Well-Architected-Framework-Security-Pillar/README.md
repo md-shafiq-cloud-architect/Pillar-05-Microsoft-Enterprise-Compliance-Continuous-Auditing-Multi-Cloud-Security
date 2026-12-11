@@ -27,6 +27,125 @@
 - **`code_19_aks_apim_firewall_vwan_guard.py`** (`Subject-03 -> Notes [37, 38, 40, 41, 42, 43]`): Core Azure Services Security Guard (APIM, Azure Firewall, AKS Cilium, Virtual WAN) — Keywords: `APIM TLS 1.3, Azure Firewall SNAT, AKS Private Cilium, Virtual WAN GCMAES256`
 - **`code_20_multiregion_dr_runbook_guard.py`** (`Subject-03 -> Notes [44, 45, 46]`): Multi-Region Disaster Recovery Tiers (Tier 0-3) & Failover/Failback Runbook Guard — Keywords: `Multi-Region DR, RTO RPO Tiers, Failover Failback Runbook, Chaos Drills, MTTR`
 
-## Part II — Control & Kill-Switch Manual
-- **Run:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and call primary `enforce_*` / `validate_*`.
-- **Kill-Switch:** Call `cleanup_resources(<ids>)` for reverse-order teardown & revoke tokens.
+
+## Part II — Production Control, Mutation & Kill-Switch Manual (`code_01` to `code_20`)
+
+### `code_01_waf_security_pillar_guard.py` (`Subject-03 -> Notes [1, 2, 3, 9]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_01_waf_security_pillar_guard as mod; mod.evaluate_waf_security_posture(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_02_zero_trust_checklist_guard.py` (`Subject-03 -> Notes [3, 4, 5, 6]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_02_zero_trust_checklist_guard as mod; mod.validate_se_checklist(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_03_sdlc_supply_chain_guard.py` (`Subject-03 -> Notes [6, 7, 10]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_03_sdlc_supply_chain_guard as mod; mod.enforce_sdlc_pipeline_gate(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_04_data_classification_guard.py` (`Subject-03 -> Notes [6, 11]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_04_data_classification_guard as mod; mod.enforce_data_classification(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_05_segmentation_perimeter_guard.py` (`Subject-03 -> Notes [8, 12]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_05_segmentation_perimeter_guard as mod; mod.validate_segmentation_design(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_06_iam_zero_trust_pim_guard.py` (`Subject-03 -> Notes [7, 13]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_06_iam_zero_trust_pim_guard as mod; mod.enforce_iam_zero_trust(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_07_network_perimeter_egress_guard.py` (`Subject-03 -> Notes [8, 14, 15]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_07_network_perimeter_egress_guard as mod; mod.enforce_network_perimeter(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_08_data_encryption_tee_guard.py` (`Subject-03 -> Notes [7, 16]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_08_data_encryption_tee_guard as mod; mod.enforce_three_stage_encryption(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_09_resource_hardening_azure_linux_guard.py` (`Subject-03 -> Notes [6, 17]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_09_resource_hardening_azure_linux_guard as mod; mod.enforce_resource_hardening(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_10_secrets_keyvault_rotation_guard.py` (`Subject-03 -> Notes [7, 18]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_10_secrets_keyvault_rotation_guard as mod; mod.enforce_secret_hygiene(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_11_monitoring_vnet_flow_siem_guard.py` (`Subject-03 -> Notes [6, 19]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_11_monitoring_vnet_flow_siem_guard as mod; mod.enforce_monitoring_telemetry(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_12_security_testing_incident_guard.py` (`Subject-03 -> Notes [20, 21, 46]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_12_security_testing_incident_guard as mod; mod.enforce_testing_and_ir_readiness(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_13_landing_zone_shared_resp_guard.py` (`Subject-03 -> Notes [22, 27]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_13_landing_zone_shared_resp_guard as mod; mod.validate_landing_zone_vending(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_14_ai_rag_grounding_lineage_guard.py` (`Subject-03 -> Notes [23, 24, 25]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_14_ai_rag_grounding_lineage_guard as mod; mod.enforce_ai_grounding_guard(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_15_responsible_ai_agent_escape_guard.py` (`Subject-03 -> Notes [26]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_15_responsible_ai_agent_escape_guard as mod; mod.enforce_agentic_safeguards(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_16_mission_critical_stamp_kv_guard.py` (`Subject-03 -> Notes [28, 30]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_16_mission_critical_stamp_kv_guard as mod; mod.enforce_mission_critical_stamp(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_17_front_door_global_edge_guard.py` (`Subject-03 -> Notes [29, 39]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_17_front_door_global_edge_guard as mod; mod.enforce_front_door_edge_guard(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_18_saas_multitenant_isolation_guard.py` (`Subject-03 -> Notes [31, 32, 33, 34, 35, 36]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_18_saas_multitenant_isolation_guard as mod; mod.enforce_saas_tenant_isolation(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_19_aks_apim_firewall_vwan_guard.py` (`Subject-03 -> Notes [37, 38, 40, 41, 42, 43]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_19_aks_apim_firewall_vwan_guard as mod; mod.enforce_core_services_hardening(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
+
+### `code_20_multiregion_dr_runbook_guard.py` (`Subject-03 -> Notes [44, 45, 46]`)
+- **1. Activation Inputs:** Export `EXPECTED_ACCOUNT_ID="123456789012"` and pass target cloud resource IDs, region (`us-east-1`), and compliance payload dictionary.
+- **2. Strict vs. Relaxed Tuning:** Modify threshold/flag keys in payload before invocation; deprecated controls (`CBL-Mariner`, `NSG Flow Logs`, `Azure CDN Classic`) stay permanently locked.
+- **3. Live Execution Trigger:** Run `import code_20_multiregion_dr_runbook_guard as mod; mod.validate_dr_tier_and_runbooks(payload)` inside pre-deployment CI/CD gates.
+- **4. Emergency Kill-Switch:** Execute `mod.cleanup_resources(<created_ids>)` for reverse-order deletion and immediately revoke temporary IAM/GitHub tokens.
