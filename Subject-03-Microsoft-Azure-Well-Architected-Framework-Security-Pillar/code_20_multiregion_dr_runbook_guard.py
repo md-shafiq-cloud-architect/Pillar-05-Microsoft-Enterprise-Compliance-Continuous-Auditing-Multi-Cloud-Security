@@ -1,0 +1,55 @@
+# Topic: Multi-Region Disaster Recovery Tiers (Tier 0-3) & Failover/Failback Runbook Guard
+# Keywords/Synonyms: Multi-Region DR, RTO RPO Tiers, Failover Failback Runbook, Chaos Drills, MTTR
+# Cloud, Pillar & Subject: Azure | Pillar-05-Microsoft-Enterprise-Compliance-Continuous-Auditing-Multi-Cloud-Security | Subject-03-Microsoft-Azure-Well-Architected-Framework-Security-Pillar
+# Linked Notes: Subject-03 -> Notes [44, 45, 46]
+
+import os
+import boto3
+from botocore.exceptions import ClientError
+
+EXPECTED_ACCOUNT_ID = os.getenv("EXPECTED_ACCOUNT_ID", "123456789012")
+LEAST_PRIVILEGE_POLICY = {
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DisasterRecoveryRunbookGuard",
+            "Effect": "Allow",
+            "Action": ["ssm:PutParameter", "ssm:GetParameter", "ssm:DeleteParameter"],
+            "Resource": "*",
+        }
+    ],
+}
+
+def verify_account_lock(sts_client=None):
+    client = sts_client or boto3.client("sts")
+    if client.get_caller_identity().get("Account") != EXPECTED_ACCOUNT_ID:
+        raise PermissionError("Multi-region DR guard blocked unauthorized account")
+    return True
+
+def validate_dr_tier_and_runbooks(dr_cfg, ssm_client=None, sts_client=None):
+    verify_account_lock(sts_client)
+    tier = dr_cfg.get("criticality_tier")
+    if tier == "Tier0" and dr_cfg.get("recovery_strategy") != "active_active":
+        raise ValueError("Tier 0 (>99.99% SLO) requires active-active multi-region deployment")
+    if not dr_cfg.get("failover_runbook_tested") or not dr_cfg.get("failback_runbook_tested"):
+        raise ValueError("Both 10-step Failover and 9-step Failback runbooks must be chaos-tested")
+    ssm = ssm_client or boto3.client("ssm", region_name="us-east-1")
+    param = f"/waf/dr/{dr_cfg.get('workload_id', 'mission-critical')}/readiness"
+    try:
+        ssm.put_parameter(Name=param, Value=f"{tier}_FAILOVER_FAILBACK_VERIFIED", Type="String", Overwrite=True)
+        return {"dr_parameter": param, "tier": tier, "status": "CHAOS_VERIFIED"}
+    except ClientError as exc:
+        raise RuntimeError(f"DR readiness write failed: {exc}") from exc
+
+def cleanup_resources(param_names=None, ssm_client=None, sts_client=None):
+    verify_account_lock(sts_client)
+    ssm = ssm_client or boto3.client("ssm", region_name="us-east-1")
+    removed = []
+    for name in reversed(param_names or []):
+        try:
+            ssm.delete_parameter(Name=name)
+            removed.append(name)
+        except ClientError as exc:
+            if exc.response["Error"]["Code"] != "ParameterNotFound":
+                raise
+    return removed
